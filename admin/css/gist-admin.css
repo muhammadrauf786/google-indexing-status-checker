@@ -1,0 +1,630 @@
+/**
+ * Google Index Status Tracker — Admin Styles
+ *
+ * @package GoogleIndexStatusTracker
+ */
+
+/* =========================================================
+   CSS Custom Properties
+   ========================================================= */
+:root {
+	--gist-indexed:     #16a34a;
+	--gist-indexed-bg:  #dcfce7;
+	--gist-not-indexed: #dc2626;
+	--gist-not-indexed-bg: #fee2e2;
+	--gist-crawled:     #d97706;
+	--gist-crawled-bg:  #fef3c7;
+	--gist-discovered:  #7c3aed;
+	--gist-discovered-bg: #ede9fe;
+	--gist-error:       #be185d;
+	--gist-error-bg:    #fce7f3;
+	--gist-pending:     #64748b;
+	--gist-pending-bg:  #f1f5f9;
+	--gist-primary:     #2271b1;
+	--gist-primary-hover: #135e96;
+	--gist-border:      #dcdcde;
+	--gist-radius:      6px;
+	--gist-shadow:      0 1px 3px rgba(0,0,0,.08);
+}
+
+/* =========================================================
+   Status Badges
+   ========================================================= */
+.gist-badge {
+	display:        inline-flex;
+	align-items:    center;
+	gap:            4px;
+	padding:        3px 8px;
+	border-radius:  20px;
+	font-size:      12px;
+	font-weight:    600;
+	line-height:    1.4;
+	white-space:    nowrap;
+}
+
+.gist-badge-indexed {
+	color:       var(--gist-indexed);
+	background:  var(--gist-indexed-bg);
+}
+
+.gist-badge-not-indexed {
+	color:       var(--gist-not-indexed);
+	background:  var(--gist-not-indexed-bg);
+}
+
+.gist-badge-crawled {
+	color:       var(--gist-crawled);
+	background:  var(--gist-crawled-bg);
+}
+
+.gist-badge-discovered {
+	color:       var(--gist-discovered);
+	background:  var(--gist-discovered-bg);
+}
+
+.gist-badge-error {
+	color:       var(--gist-error);
+	background:  var(--gist-error-bg);
+}
+
+.gist-badge-pending,
+.gist-badge-unknown {
+	color:       var(--gist-pending);
+	background:  var(--gist-pending-bg);
+}
+
+/* =========================================================
+   Posts List Column
+   ========================================================= */
+.column-gist_index_status {
+	width: 145px;
+}
+
+.gist-col-status {
+	display:        flex;
+	flex-direction: column;
+	gap:            4px;
+}
+
+.gist-col-date {
+	font-size:  11px;
+	color:      #777;
+}
+
+.gist-col-actions {
+	margin-top: 4px;
+}
+
+.gist-check-now-inline,
+.gist-check-now-row {
+	display:     inline-flex;
+	align-items: center;
+	gap:         3px;
+	font-size:   12px;
+	color:       var(--gist-primary);
+	cursor:      pointer;
+	border:      none;
+	background:  none;
+	padding:     0;
+	text-decoration: none;
+}
+
+.gist-check-now-inline:hover,
+.gist-check-now-row:hover {
+	color: var(--gist-primary-hover);
+	text-decoration: underline;
+}
+
+.gist-check-now-inline .dashicons {
+	font-size:   14px;
+	width:       14px;
+	height:      14px;
+	line-height: 14px;
+}
+
+.gist-check-now-inline.is-loading .dashicons {
+	animation: gist-spin 1s linear infinite;
+}
+
+.gist-check-now-inline .spinner {
+	margin: 0 2px;
+}
+
+@keyframes gist-spin {
+	from { transform: rotate(0deg); }
+	to   { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   Post Meta Box
+   ========================================================= */
+.gist-metabox {
+	padding: 4px 0;
+}
+
+.gist-metabox-status {
+	margin-bottom: 12px;
+	text-align:    center;
+}
+
+.gist-metabox-status .gist-badge {
+	font-size: 13px;
+	padding:   5px 14px;
+}
+
+.gist-metabox-details {
+	border-top:  1px solid var(--gist-border);
+	padding-top: 10px;
+}
+
+.gist-detail-row {
+	display:         flex;
+	justify-content: space-between;
+	align-items:     flex-start;
+	gap:             8px;
+	margin-bottom:   6px;
+	font-size:       12px;
+}
+
+.gist-detail-key {
+	color:      #555;
+	flex-shrink: 0;
+	font-weight: 500;
+}
+
+.gist-detail-value {
+	color:      #333;
+	text-align: right;
+	word-break: break-all;
+}
+
+.gist-metabox-loading {
+	display:     flex;
+	align-items: center;
+	gap:         6px;
+	padding:     8px 0;
+	font-size:   13px;
+	color:       #555;
+}
+
+.gist-metabox-message {
+	padding:       6px 10px;
+	border-radius: var(--gist-radius);
+	font-size:     12px;
+	margin:        8px 0;
+}
+
+.gist-metabox-message.is-success {
+	background: var(--gist-indexed-bg);
+	color:      var(--gist-indexed);
+}
+
+.gist-metabox-message.is-error {
+	background: var(--gist-not-indexed-bg);
+	color:      var(--gist-not-indexed);
+}
+
+.gist-metabox-actions {
+	display:         flex;
+	align-items:     center;
+	justify-content: space-between;
+	margin-top:      12px;
+	padding-top:     10px;
+	border-top:      1px solid var(--gist-border);
+}
+
+.gist-metabox-actions .button .dashicons {
+	font-size:   14px;
+	width:       14px;
+	height:      14px;
+	line-height: 1;
+	vertical-align: middle;
+	margin-right: 2px;
+}
+
+.gist-settings-link {
+	font-size:  12px;
+	color:      #777;
+}
+
+/* =========================================================
+   Settings Page
+   ========================================================= */
+.gist-settings-wrap {
+	max-width: 900px;
+}
+
+.gist-page-title {
+	display:     flex;
+	align-items: center;
+	gap:         8px;
+	font-size:   23px !important;
+}
+
+.gist-page-title .dashicons {
+	color: var(--gist-primary);
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+}
+
+/* Status Cards */
+.gist-status-cards {
+	display:               grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap:                   12px;
+	margin:                20px 0;
+}
+
+.gist-status-card {
+	display:        flex;
+	align-items:    center;
+	gap:            12px;
+	padding:        14px 16px;
+	background:     #fff;
+	border:         1px solid var(--gist-border);
+	border-radius:  var(--gist-radius);
+	box-shadow:     var(--gist-shadow);
+	border-left:    4px solid var(--gist-border);
+}
+
+.gist-status-card.is-connected {
+	border-left-color: var(--gist-indexed);
+}
+
+.gist-status-card.is-disconnected {
+	border-left-color: var(--gist-not-indexed);
+}
+
+.gist-card-icon {
+	font-size: 22px;
+	line-height: 1;
+}
+
+.gist-card-info {
+	display:        flex;
+	flex-direction: column;
+	gap:            2px;
+	min-width:      0;
+}
+
+.gist-card-info strong {
+	font-size:    12px;
+	color:        #555;
+	font-weight:  600;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+.gist-card-info span {
+	font-size:   13px;
+	color:       #1d2327;
+	white-space: nowrap;
+	overflow:    hidden;
+	text-overflow: ellipsis;
+	max-width:   200px;
+}
+
+/* Tabs */
+.gist-tabs {
+	margin-top: 20px;
+}
+
+/* Settings form sections */
+.gist-tab-content {
+	margin-top: 20px;
+}
+
+.gist-settings-section {
+	background:    #fff;
+	border:        1px solid var(--gist-border);
+	border-radius: var(--gist-radius);
+	padding:       20px 24px;
+	margin-bottom: 20px;
+	box-shadow:    var(--gist-shadow);
+}
+
+.gist-settings-section h2 {
+	font-size:     16px;
+	margin:        0 0 16px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--gist-border);
+	color:         #1d2327;
+}
+
+.gist-settings-section h3 {
+	font-size:  14px;
+	margin-top: 20px;
+}
+
+/* File Upload */
+.gist-file-upload-wrap {
+	display:    flex;
+	flex-direction: column;
+	gap:        8px;
+}
+
+.gist-file-input {
+	display: none;
+}
+
+.gist-file-label {
+	display:       inline-flex;
+	align-items:   center;
+	gap:           6px;
+	padding:       7px 14px;
+	background:    #f6f7f7;
+	border:        1px solid var(--gist-border);
+	border-radius: var(--gist-radius);
+	cursor:        pointer;
+	font-size:     13px;
+	transition:    all 0.15s;
+}
+
+.gist-file-label:hover {
+	background:   #f0f2f4;
+	border-color: #999;
+}
+
+.gist-file-name {
+	font-size: 12px;
+	color:     #777;
+}
+
+.gist-credential-info {
+	display:     flex;
+	align-items: center;
+	gap:         8px;
+	margin-bottom: 8px;
+}
+
+.gist-email {
+	font-size:   12px;
+	color:       #555;
+	font-family: monospace;
+}
+
+/* Test Connection */
+.gist-test-connection-wrap {
+	margin-top:  16px;
+	display:     flex;
+	align-items: center;
+	gap:         12px;
+}
+
+.gist-connection-result {
+	font-size:   13px;
+	font-weight: 600;
+}
+
+.gist-connection-result.is-success {
+	color: var(--gist-indexed);
+}
+
+.gist-connection-result.is-error {
+	color: var(--gist-not-indexed);
+}
+
+.gist-connection-result.is-testing {
+	color: #555;
+}
+
+/* Checkbox labels */
+.gist-checkbox-label {
+	display:     inline-flex;
+	align-items: center;
+	gap:         6px;
+	margin-bottom: 4px;
+	font-size:   13px;
+}
+
+/* Cron info table */
+.gist-cron-table td,
+.gist-cron-table th {
+	padding: 8px 12px;
+}
+
+/* Queue table */
+.gist-queue-table td,
+.gist-queue-table th {
+	padding: 8px 12px;
+}
+
+/* Danger zone */
+.gist-danger-zone {
+	border-left-color: var(--gist-not-indexed) !important;
+	border-left-width: 4px;
+}
+
+.gist-danger-zone h2 {
+	color: var(--gist-not-indexed);
+}
+
+/* Notice */
+.gist-notice {
+	margin: 16px 0;
+}
+
+/* =========================================================
+   Dashboard Widget
+   ========================================================= */
+.gist-widget {
+	display:        flex;
+	flex-direction: column;
+	gap:            16px;
+}
+
+/* Summary Cards */
+.gist-widget-cards {
+	display:               grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap:                   10px;
+}
+
+.gist-widget-card {
+	text-align:    center;
+	padding:       12px 8px;
+	border-radius: var(--gist-radius);
+	background:    #f9f9f9;
+	border:        1px solid var(--gist-border);
+}
+
+.gist-card-total     { border-top: 3px solid var(--gist-primary); }
+.gist-card-indexed   { border-top: 3px solid var(--gist-indexed); }
+.gist-card-not-indexed { border-top: 3px solid var(--gist-not-indexed); }
+.gist-card-pending   { border-top: 3px solid var(--gist-pending); }
+
+.gist-card-value {
+	font-size:   22px;
+	font-weight: 700;
+	color:       #1d2327;
+	line-height: 1.2;
+}
+
+.gist-card-label {
+	font-size:  11px;
+	color:      #555;
+	margin-top: 4px;
+}
+
+/* Charts Row */
+.gist-widget-charts {
+	display: grid;
+	grid-template-columns: 160px 1fr;
+	gap:     16px;
+	align-items: center;
+}
+
+.gist-chart-wrap {
+	display:        flex;
+	flex-direction: column;
+	gap:            6px;
+}
+
+.gist-chart-title {
+	font-size:   11px;
+	font-weight: 600;
+	color:       #555;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+.gist-donut-container {
+	position: relative;
+	width:     140px;
+	height:    140px;
+}
+
+.gist-donut-center {
+	position:   absolute;
+	top:        50%;
+	left:       50%;
+	transform:  translate(-50%, -50%);
+	text-align: center;
+}
+
+.gist-donut-pct {
+	display:     block;
+	font-size:   22px;
+	font-weight: 700;
+	color:       var(--gist-indexed);
+	line-height: 1.1;
+}
+
+.gist-donut-sub {
+	display:   block;
+	font-size: 10px;
+	color:     #777;
+}
+
+.gist-no-trend {
+	font-size: 12px;
+	color:     #777;
+	font-style: italic;
+}
+
+/* Stats */
+.gist-widget-stats {
+	border-top:  1px solid var(--gist-border);
+	padding-top: 12px;
+	display:     flex;
+	flex-direction: column;
+	gap:         6px;
+}
+
+.gist-stat-row {
+	display:         flex;
+	justify-content: space-between;
+	font-size:       12px;
+	color:           #555;
+}
+
+.gist-stat-error strong {
+	color: var(--gist-not-indexed);
+}
+
+/* API Usage bar */
+.gist-api-usage {
+	margin-top: 4px;
+}
+
+.gist-api-label {
+	display:         flex;
+	justify-content: space-between;
+	font-size:       11px;
+	color:           #555;
+	margin-bottom:   4px;
+}
+
+.gist-api-bar-bg {
+	background:    #e5e7eb;
+	border-radius: 3px;
+	height:        6px;
+	overflow:      hidden;
+}
+
+.gist-api-bar-fill {
+	background:    var(--gist-primary);
+	height:        100%;
+	border-radius: 3px;
+	transition:    width 0.4s;
+}
+
+.gist-api-warning {
+	background: var(--gist-crawled);
+}
+
+/* Widget Footer */
+.gist-widget-footer {
+	display:         flex;
+	justify-content: space-between;
+	font-size:       12px;
+	border-top:      1px solid var(--gist-border);
+	padding-top:     10px;
+}
+
+.gist-widget-footer a {
+	color: var(--gist-primary);
+	text-decoration: none;
+}
+
+.gist-widget-footer a:hover {
+	text-decoration: underline;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 782px) {
+	.gist-widget-cards {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.gist-widget-charts {
+		grid-template-columns: 1fr;
+	}
+
+	.gist-status-cards {
+		grid-template-columns: 1fr 1fr;
+	}
+}
